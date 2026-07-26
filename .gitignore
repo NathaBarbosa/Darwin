@@ -1,0 +1,33 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Variáveis de ambiente / segredos
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Logs e dados gerados em runtime
+logs/*.log
+logs/*.jsonl
+logs/plans/*.json
+logs/searches/*.jsonl
+!logs/plans/.gitkeep
+!logs/searches/.gitkeep
+
+# Workspace do agente (arquivos/scripts gerados em execução)
+workspace/*
+!workspace/.gitkeep
+!workspace/scripts/
+workspace/scripts/*
+!workspace/scripts/.gitkeep
+
+# SO / editores
+.DS_Store
+.vscode/
+.idea/

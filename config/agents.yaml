@@ -1,0 +1,197 @@
+# Darwin Project v2 — Registro de agentes
+#
+# Cada agente tem um `tier`, usado pelo roteador de complexidade
+# (darwin/routing/complexity.py) para reservar os agentes mais fortes só
+# para subtarefas que realmente precisam deles, em vez de gastar o mesmo
+# agente "melhor" em toda tarefa mecânica:
+#   economy  → tarefas curtas/mecânicas (classificar, formatar, extrair)
+#   standard → a maioria das tarefas (tier padrão)
+#   premium  → código complexo, planejamento, conciliar muitas fontes,
+#              síntese final do projeto, e qualquer retry após reprovação
+#              de validador (o validador reprovar é sinal de escalar tier)
+# `priority` continua sendo o desempate DENTRO do tier (e o fallback geral).
+#
+# Para adicionar um agente: copie um bloco, ajuste os campos e defina o tier.
+# No terminal interativo, digite 'reload' para recarregar sem reiniciar.
+
+agents:
+
+  # ── Cerebras — 1M tokens/dia gratuito, 2600+ tok/s ────────────────────────
+  # Cerebras desativado — quota esgotada (erro 402)
+  # Reativar quando renovar o plano em cloud.cerebras.ai
+  cerebras-gpt:
+    provider: cerebras
+    model: gpt-oss-120b
+    capabilities: [reason, summarize, classify, qa, rewrite, structured_output]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 128000
+    priority: 0
+    tier: standard
+
+  # ── Mistral — ~1B tokens/mês gratuito ─────────────────────────────────────
+  mistral-small:
+    provider: mistral
+    model: mistral-small-latest
+    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, classify]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 32000
+    priority: 1
+    # É literalmente o modelo "small" — rápido e gratuito, ótimo pra
+    # absorver o volume de tarefas simples/mecânicas do dia a dia.
+    tier: economy
+
+  #mistral-large:
+    #provider: mistral
+    #model: mistral-large-latest
+    #capabilities: [reason, code, plan, summarize, qa, structured_output, tool_use]
+    #cost_per_1k_input: 0.002
+    #cost_per_1k_output: 0.006
+    #context_window: 128000
+    #priority: 2
+    # Único agente com custo real em $ no elenco atual — é exatamente o
+    # que queremos "economizar": só entra em tarefa classificada como
+    # premium (código/plano complexo, muitas dependências, retry
+    # escalado), nunca como default de toda chamada.   (ISSO CUSTA DINHEIRO DE VERDADE VIU!!!! ATIVE SE TIVER A BUFUNFA!)
+    #tier: premium
+
+  # ── NVIDIA NIM — 100+ modelos gratuitos ───────────────────────────────────
+  nvidia-llama4:
+    provider: nvidia
+    model: meta/llama-4-maverick-17b-128e-instruct
+    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 128000
+    priority: 1
+    # Llama 4 Maverick — modelo forte de raciocínio/código, mas gratuito;
+    # reservado pra premium porque é onde ele realmente compensa.
+    tier: premium
+
+  nvidia-deepseek:
+    provider: nvidia
+    model: deepseek-ai/deepseek-r1-0528
+    capabilities: [reason, code, summarize, qa]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 64000
+    priority: 2
+    # Modelo de raciocínio (R1) — mais lento, melhor pra tarefas difíceis
+    # de código/lógica. Não faz sentido gastar em tarefa simples.
+    tier: premium
+
+  # ── OpenRouter — fallback universal, 30+ modelos gratuitos ────────────────
+  openrouter-llama:
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct:free
+    capabilities: [reason, summarize, classify, qa, rewrite, structured_output]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 128000
+    priority: 3   # fallback — só entra se os outros falharem
+    tier: standard
+
+  openrouter-deepseek:
+    provider: openrouter
+    model: deepseek/deepseek-r1:free
+    capabilities: [reason, code, qa, structured_output]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 64000
+    priority: 3
+    tier: premium
+
+  openrouter-qwen:
+    provider: openrouter
+    model: qwen/qwen3-235b-a22b:free
+    capabilities: [reason, code, plan, summarize, qa, tool_use, classify]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 32000
+    priority: 3
+    tier: standard
+
+  
+
+  # ── Janela de contexto grande (1M tokens) — usado pelo SearchValidator ───
+  # para avaliar resultados de busca web contra o contexto-fonte inteiro
+  # (resultados de busca + dependências), em vez de um recorte pequeno.
+  # Free tier tem rate limit agressivo (poucas dezenas de req/dia), por isso
+  # priority=2 (não vira o padrão de toda chamada 'qa') — é chamado via
+  # force_agent especificamente pelo SearchValidator, com fallback
+  # automático para o roteamento normal se ele falhar ou estourar o limite.
+  openrouter-nemotron-ultra:
+    provider: openrouter
+    model: nvidia/nemotron-3-ultra-550b-a55b:free
+    capabilities: [reason, summarize, qa, structured_output]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 1000000
+    priority: 2
+    # Contexto gigante e rate limit escasso — é o agente que mais faz
+    # sentido reservar (premium), já sendo usado via force_agent onde
+    # importa (SearchValidator).
+    tier: premium
+
+  # ── Gemini (desativado — problema de key) ─────────────────────────────────
+  # gemini-flash:
+  #   provider: gemini
+  #   model: gemini-2.0-flash
+  #   ...
+
+  # ── Groq — LPU, extremamente rápido, tier gratuito (rate-limited) ────────
+  # openai/gpt-oss-120b: 131k de contexto, com reasoning e tool use — o
+  # modelo de maior janela de contexto disponível de graça no Groq hoje
+  # (a maioria dos outros modelos do catálogo também converge em 131k, mas
+  # este é o de melhor qualidade/raciocínio nesse teto).
+  groq-gpt-oss-120b:
+    provider: groq
+    model: openai/gpt-oss-120b
+    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, classify]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 131072
+    priority: 0
+    # Rápido, gratuito e de qualidade sólida — bom default pra maioria das
+    # subtarefas (standard), sem precisar acionar o reasoning pesado.
+    tier: standard
+
+  groq-llama-3.3-70b:
+    provider: groq
+    model: llama-3.3-70b-versatile
+    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, classify]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 131072
+    priority: 1
+    tier: standard
+
+  groq-llama-3.1-8b:
+    provider: groq
+    model: llama-3.1-8b-instant
+    capabilities: [summarize, qa, classify, rewrite]
+    cost_per_1k_input: 0.0
+    cost_per_1k_output: 0.0
+    context_window: 131072
+    priority: 0
+    tier: economy
+
+# ── Budget ────────────────────────────────────────────────────────────────────
+budget:
+  daily_limit_usd: 0.50
+  warn_at_percent: 80
+  hard_stop: true
+
+# ── Roteamento ────────────────────────────────────────────────────────────────
+routing:
+  prefer_local: false
+  fallback_on_error: true
+  max_cost_per_call_usd: 0.05
+
+# ── Handoff ───────────────────────────────────────────────────────────────────
+handoff:
+  cost_per_subtask_usd: 0.02
+  context_window_percent: 75
+  max_subtask_seconds: 120
+  compressor_agent: "mistral-small"   # mais rápido para resumos de handoff
