@@ -1,0 +1,164 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darwin-ai"
+version = "2.0.0"
+description = "Multi-agent AI Orchestrator: decomposes tasks, routes to optimal models, executes in parallel, validates results"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Nathan Barbosa", email = "nathan@example.com"}
+]
+maintainers = [
+    {name = "Nathan Barbosa", email = "nathan@example.com"}
+]
+keywords = [
+    "ai", "llm", "orchestration", "multi-agent", "langchain", "langgraph",
+    "debate", "automation", "project-manager"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langchain>=0.3.0",
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "groq>=0.11.0",
+    "google-generativeai>=0.8.0",
+    "mistralai>=1.0.0",
+    "requests>=2.31.0",
+    "ddgs>=9.0.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "tenacity>=8.0",
+]
+
+[project.optional-dependencies]
+langchain = [
+    "langchain-community>=0.3.0",
+    "langsmith>=0.1.0",
+]
+langflow = [
+    "langflow>=1.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.0.0",
+    "mkdocstrings[python]>=0.24.0",
+    "mkdocs-gen-files>=0.5.0",
+    "mkdocs-literate-nav>=0.5.0",
+    "mkdocs-section-index>=0.2.0",
+]
+all = [
+    "langchain-community>=0.3.0",
+    "langsmith>=0.1.0",
+    "langflow>=1.0.0",
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/NathaBarbosa/Darwin"
+Repository = "https://github.com/NathaBarbosa/Darwin"
+Issues = "https://github.com/NathaBarbosa/Darwin/issues"
+Documentation = "https://nathabarbosa.github.io/Darwin/"
+
+[project.scripts]
+darwin = "darwin.cli:main"
+darwin-chat = "darwin.cli:chat_main"
+darwin-project = "darwin.cli:project_main"
+darwin-debate = "darwin.cli:debate_main"
+darwin-budget = "darwin.cli:budget_main"
+darwin-agents = "darwin.cli:agents_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["darwin*"]
+
+[tool.setuptools.package-data]
+darwin = ["config/*.yaml", "langflow/templates/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "UP", "B", "C4", "W"]
+ignore = ["E501", "B008"]
+per-file-ignores = {
+    "tests/*": ["S101", "E501"],
+    "darwin/debate/prompts.py": ["E501"],
+}
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["darwin"]
+omit = ["tests/*", "*/__pycache__/*", "*/.venv/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.pre-commit-hooks]
+- id: ruff
+  name: ruff
+  entry: ruff check --fix
+  language: system
+  types: [python]
+- id: black
+  name: black
+  entry: black
+  language: system
+  types: [python]
+- id: mypy
+  name: mypy
+  entry: mypy
+  language: system
+  types: [python]
