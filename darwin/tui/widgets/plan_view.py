@@ -12,7 +12,7 @@ from textual.widgets import Button, Checkbox
 from textual.reactive import reactive
 from textual.message import Message
 
-from ..screens.project import PlanSubmitted
+from ..messages import PlanSubmitted
 
 
 class PlanView(Widget):

@@ -27,6 +27,12 @@ def main():
     )
     
     parser.add_argument(
+        "task",
+        nargs="*",
+        help="Task description (for chat/project/debate modes)"
+    )
+    
+    parser.add_argument(
         "-c", "--config",
         default="config/agents.yaml",
         help="Path to agents.yaml config file"
@@ -99,7 +105,8 @@ def main():
             from darwin.orchestrator.graph import build_darwin
             
             darwin = build_darwin(args.config)
-            app = DarwinTUI(darwin_orchestrator=darwin)
+            task = " ".join(args.task) if args.task else ""
+            app = DarwinTUI(darwin_orchestrator=darwin, initial_task=task)
             app.run()
             
     except KeyboardInterrupt:

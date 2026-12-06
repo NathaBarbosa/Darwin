@@ -114,10 +114,10 @@ line-length = 100
 target-version = "py311"
 select = ["E", "F", "I", "UP", "B", "C4", "W"]
 ignore = ["E501", "B008"]
-per-file-ignores = {
-    "tests/*": ["S101", "E501"],
-    "darwin/debate/prompts.py": ["E501"],
-}
+
+[tool.ruff.per-file-ignores]
+"tests/*" = ["S101", "E501"]
+"darwin/debate/prompts.py" = ["E501"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -156,19 +156,23 @@ exclude_lines = [
     "if __name__ == .__main__.:",
 ]
 
-[tool.pre-commit-hooks]
-- id: ruff
-  name: ruff
-  entry: ruff check --fix
-  language: system
-  types: [python]
-- id: black
-  name: black
-  entry: black
-  language: system
-  types: [python]
-- id: mypy
-  name: mypy
-  entry: mypy
-  language: system
-  types: [python]
+[[tool.pre-commit-hooks]]
+id = "ruff"
+name = "ruff"
+entry = "ruff check --fix"
+language = "system"
+types = ["python"]
+
+[[tool.pre-commit-hooks]]
+id = "black"
+name = "black"
+entry = "black"
+language = "system"
+types = ["python"]
+
+[[tool.pre-commit-hooks]]
+id = "mypy"
+name = "mypy"
+entry = "mypy"
+language = "system"
+types = ["python"]

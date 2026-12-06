@@ -1,0 +1,14 @@
+feat: Phase 5 - Darwin TUI (Terminal User Interface) with Orange Tabby Cat
+
+- Complete TUI implementation with Textual framework
+- Orange Tabby Cat mascot with 10 animated states (idle, thinking, typing, happy, sad, sleeping, celebrating, curious, wizard, petting)
+- Two sprite sizes: 16x8 (status bar) and 32x16 (cat panel) with tabby stripes
+- 7 screens: Chat, Project Manager, Debate, Budget, Agents, Settings, Help
+- 7 built-in themes: Default, Dracula, Nord, Catppuccin Mocha/Latte, Solarized Dark, High Contrast
+- Vim-inspired keybindings with context-aware contexts (chat, project, debate, budget, agents, settings, help)
+- Real-time budget monitoring with visual progress bar
+- Interactive cat: click to pet, auto-sleep after 30s idle, mood reactions to events
+- 6 custom widgets: ChatLog, InputBar, StatusBar, PlanView, ExecutionLog, DebateView
+- Settings screen with tabs for General, Cat, Theme, Keybindings, Advanced
+- Cat demo mode: `darwin-tui cat`
+- Packaging: pyproject.toml with tui extra, entry point `darwin-tui`

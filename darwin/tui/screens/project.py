@@ -12,9 +12,9 @@ from textual.widgets import DataTable, ProgressBar
 from textual.reactive import reactive
 from textual.widgets import Input
 from textual.message import Message
-from textual.widgets import Collapsible
 
 from ..widgets import PlanView, ExecutionLog, StatusBar
+from ..messages import PlanSubmitted
 
 
 class ProjectScreen(Screen):
@@ -22,13 +22,13 @@ class ProjectScreen(Screen):
 
     BINDINGS = [
         ("y", "approve_plan", "Approve"),
-        ("n", "reject_plan", "Reject"),
-        ("e", "edit_plan", "Edit"),
-        ("space", "pause_resume", "Pause/Resume"),
-        ("r", "retry_failed", "Retry"),
-        ("k", "kill_task", "Kill"),
-        ("d", "toggle_deps", "Deps"),
-        ("escape", "cancel", "Cancel"),
+        ("n", "action_reject_plan", "Reject"),
+        ("e", "action_edit_plan", "Edit"),
+        ("space", "action_pause_resume", "Pause/Resume"),
+        ("r", "action_retry_failed", "Retry"),
+        ("k", "action_kill_task", "Kill"),
+        ("d", "action_toggle_deps", "Deps"),
+        ("escape", "action_cancel", "Cancel"),
     ]
 
     def __init__(self, darwin=None, **kwargs):
@@ -168,10 +168,3 @@ class ProjectScreen(Screen):
         """Start plan execution."""
         # This would integrate with Darwin's orchestrator
         pass
-
-
-class PlanSubmitted(Message):
-    """Message when a plan is submitted for approval."""
-    def __init__(self, plan: dict):
-        super().__init__(None)
-        self.plan = plan

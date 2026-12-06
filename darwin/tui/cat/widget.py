@@ -126,17 +126,3 @@ class CatWidget(Static):
                 pass
             except Exception:
                 pass
-
-
-class CatPetted(Message):
-    """Message sent when cat is petted."""
-    def __init__(self, sender: 'CatWidget'):
-        super().__init__(sender)
-        self.widget = sender
-
-
-class CatRightClicked(Message):
-    """Message sent when cat is right-clicked."""
-    def __init__(self, sender: 'CatWidget'):
-        super().__init__(sender)
-        self.widget = sender

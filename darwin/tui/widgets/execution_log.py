@@ -11,7 +11,7 @@ from textual.containers import Container, Vertical
 from textual.reactive import reactive
 from textual.widgets import DataTable
 
-from ..screens.project import PlanSubmitted
+from ..messages import PlanSubmitted
 
 
 class ExecutionLog(RichLog):
