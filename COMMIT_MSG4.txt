@@ -1,0 +1,12 @@
+fix: TUI fixes and cat demo
+
+- Fix circular imports between widgets and screens
+- Fix circular imports between execution_log and project screens
+- Fix CSS syntax errors in app.py (periods -> semicolons)
+- Fix duplicate __init__ method in DarwinTUI
+- Fix cat demo: use _animator instead of animator property
+- Fix config/agents.yaml: quote agent keys with colons
+- Fix pyproject.toml: fix TOML syntax for pre-commit-hooks and per-file-ignores
+- Fix chat screen to accept initial task from CLI
+- Update CLI to pass task to app
+- Add cat_demo function for standalone cat animation
