@@ -13,13 +13,18 @@
 #
 # Para adicionar um agente: copie um bloco, ajuste os campos e defina o tier.
 # No terminal interativo, digite 'reload' para recarregar sem reiniciar.
+#
+# As chaves dos agentes (keys do YAML) devem ser IDs simples sem API keys.
+# As API keys devem ser configuradas via variáveis de ambiente:
+#   CEREBRAS_API_KEY, MISTRAL_API_KEY, NVIDIA_API_KEY, OPENROUTER_API_KEY,
+#   GROQ_API_KEY, GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY
 
 agents:
 
   # ── Cerebras — 1M tokens/dia gratuito, 2600+ tok/s ────────────────────────
   # Cerebras desativado — quota esgotada (erro 402)
   # Reativar quando renovar o plano em cloud.cerebras.ai
-  "cerebras-gpt:YOUR_CEREBRAS_API_KEY":
+  cerebras-gpt:
     provider: cerebras
     model: gpt-oss-120b
     capabilities: [reason, summarize, classify, qa, rewrite, structured_output]
@@ -30,7 +35,7 @@ agents:
     tier: standard
 
   # ── Mistral — ~1B tokens/mês gratuito ─────────────────────────────────────
-  "mistral-small:YOUR_MISTRAL_API_KEY":
+  mistral-small:
     provider: mistral
     model: mistral-small-latest
     capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, classify]
@@ -43,21 +48,21 @@ agents:
     tier: economy
 
   #mistral-large:
-    #provider: mistral
-    #model: mistral-large-latest
-    #capabilities: [reason, code, plan, summarize, qa, structured_output, tool_use]
-    #cost_per_1k_input: 0.002
-    #cost_per_1k_output: 0.006
-    #context_window: 128000
-    #priority: 2
-    # Único agente com custo real em $ no elenco atual — é exatamente o
-    # que queremos "economizar": só entra em tarefa classificada como
-    # premium (código/plano complexo, muitas dependências, retry
-    # escalado), nunca como default de toda chamada.   (ISSO CUSTA DINHEIRO DE VERDADE VIU!!!! ATIVE SE TIVER A BUFUNFA!)
-    #tier: premium
+  #  provider: mistral
+  #  model: mistral-large-latest
+  #  capabilities: [reason, code, plan, summarize, qa, structured_output, tool_use]
+  #  cost_per_1k_input: 0.002
+  #  cost_per_1k_output: 0.006
+  #  context_window: 128000
+  #  priority: 2
+  #  Único agente com custo real em $ no elenco atual — é exatamente o
+  #  que queremos "economizar": só entra em tarefa classificada como
+  #  premium (código/plano complexo, muitas dependências, retry
+  #  escalado), nunca como default de toda chamada.   (ISSO CUSTA DINHEIRO DE VERDADE VIU!!!! ATIVE SE TIVER A BUFUNFA!)
+  #  tier: premium
 
   # ── NVIDIA NIM — 100+ modelos gratuitos ───────────────────────────────────
-  "nvidia-llama4:YOUR_NVIDIA_API_KEY":
+  nvidia-llama4:
     provider: nvidia
     model: meta/llama-4-maverick-17b-128e-instruct
     capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, debate]
@@ -121,7 +126,7 @@ agents:
   # priority=2 (não vira o padrão de toda chamada 'qa') — é chamado via
   # force_agent especificamente pelo SearchValidator, com fallback
   # automático para o roteamento normal se ele falhar ou estourar o limite.
-  "openrouter-nemotron-ultra:nvidia/nemotron-3-ultra-550b-a55b:free":
+  openrouter-nemotron-ultra:
     provider: openrouter
     model: nvidia/nemotron-3-ultra-550b-a55b:free
     capabilities: [reason, summarize, qa, structured_output, debate]
