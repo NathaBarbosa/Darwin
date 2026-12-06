@@ -27,9 +27,9 @@ class DebateScreen(Screen):
         ("escape", "cancel", "Cancel"),
     ]
 
-    def __init__(self, darwin=None, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.darwin = darwin
+        self.darwin = self.app.darwin
         self._debate_running = False
         self._paused = False
 
@@ -86,7 +86,7 @@ class DebateScreen(Screen):
         self.proponent_view = self.query_one("#proponent-view", Static)
         self.opponent_view = self.query_one("#opponent-view", Static)
         self.judge_view = self.query_one("#judge-view", Static)
-        self.synthesis_view = self.query_one("#synthesis-view", Static)
+        self.synthesis_view = self.query_one("#synthesis-panel > Static", Static)
         self.progress = self.query_one("#debate-progress", ProgressBar)
         self.status = self.query_one("#debate-status", Static)
         self.btn_start = self.query_one("#btn-start", Button)
@@ -96,7 +96,7 @@ class DebateScreen(Screen):
         self.btn_stop = self.query_one("#btn-stop", Button)
 
         self.progress.visible = False
-        self.query_one("#synthesis-panel", Static).display = False
+        self.query_one("#synthesis-panel > Static", Static).display = False
 
     async def on_button_pressed(self, event: Button.Pressed):
         if event.button.id == "btn-start":

@@ -25,9 +25,9 @@ class AgentsScreen(Screen):
         ("escape", "back", "Back"),
     ]
 
-    def __init__(self, darwin=None, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.darwin = darwin
+        self.darwin = self.app.darwin
 
     def compose(self):
         yield Container(

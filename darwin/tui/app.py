@@ -30,7 +30,7 @@ class DarwinTUI(App):
     """Darwin TUI - Orange Cat Edition"""
     
     TITLE = "Darwin AI Orchestrator"
-    SUB_TITLE = "🐱 Orange Cat Edition"
+    SUB_TITLE = "???? Orange Cat Edition"
     
     def __init__(self, darwin_orchestrator=None, config_path: str = "config/agents.yaml", initial_task: str = "", **kwargs):
         super().__init__(**kwargs)
@@ -239,7 +239,7 @@ class DarwinTUI(App):
         color: $text;
         content-align: center middle;
         text-style: bold;
-        text-align: center.
+        text-align: center;
     }
     
     .screen-container {
@@ -267,82 +267,82 @@ class DarwinTUI(App):
         color: $text;
         content-align: center middle;
         text-style: bold;
-        text-align: center.
+        text-align: center;
     }
     
     .screen-container {
         height: 1fr;
-        padding: 1.
+        padding: 1;
     }
     
     .panel {
         border: solid $primary;
         background: $surface;
         padding: 1;
-        margin: 1.
+        margin: 1;
     }
     
     .action-bar {
-        height: 3.
-        background: $surface-darken-1.
-        border-top: solid $primary.
-        padding: 0 1.
+        height: 3;
+        background: $surface-darken-1;
+        border-top: solid $primary;
+        padding: 0 1;
     }
     
     .screen-header {
-        height: 3.
-        background: $primary.
-        color: $text.
+        height: 3;
+        background: $primary;
+        color: $text;
         content-align: center middle;
         text-style: bold;
-        text-align: center.
+        text-align: center;
     }
     
     .screen-container {
-        height: 1fr.
-        padding: 1.
+        height: 1fr;
+        padding: 1;
     }
     
     .panel {
-        border: solid $primary.
-        background: $surface.
-        padding: 1.
-        margin: 1.
+        border: solid $primary;
+        background: $surface;
+        padding: 1;
+        margin: 1;
     }
     
     .action-bar {
-        height: 3.
-        background: $surface-darken-1.
-        border-top: solid $primary.
-        padding: 0 1.
+        height: 3;
+        background: $surface-darken-1;
+        border-top: solid $primary;
+        padding: 0 1;
     }
     
     .screen-header {
-        height: 3.
-        background: $primary.
-        color: $text.
-        content-align: center middle.
-        text-style: bold.
-        text-align: center.
+        height: 3;
+        background: $primary;
+        color: $text;
+        content-align: center middle;
+        text-style: bold;
+        text-align: center;
     }
     
     .screen-container {
-        height: 1fr.
-        padding: 1.
+        height: 1fr;
+        padding: 1;
     }
     
     .panel {
-        border: solid $primary.
-        background: $surface.
-        padding: 1.
-        margin: 1.
+        border: solid $primary;
+        background: $surface;
+        padding: 1;
+        margin: 1;
     }
     
     .action-bar {
-        height: 3.
-        background: $surface-darken-1.
-        border-top: solid $primary.
-        padding: 0 1.
+        height: 3;
+        background: $surface-darken-1;
+        border-top: solid $primary;
+        padding: 0 1;
     }
     """
     
@@ -375,13 +375,13 @@ class DarwinTUI(App):
             
             # Main screen stack
             with Vertical(id="screen-stack"):
-                yield ChatScreen(id="chat-screen", darwin=self.darwin, task=self.initial_task, classes="screen-container")
-                yield ProjectScreen(id="project-screen", darwin=self.darwin, classes="screen-container")
-                yield DebateScreen(id="debate-screen", darwin=self.darwin, classes="screen-container")
-                yield BudgetScreen(id="budget-screen", darwin=self.darwin, classes="screen-container")
-                yield AgentsScreen(id="agents-screen", darwin=self.darwin, classes="screen-container")
-                yield SettingsScreen(id="settings-screen", darwin=self.darwin, classes="screen-container")
-                yield HelpScreen(id="help-screen", darwin=self.darwin, classes="screen-container")
+                yield ChatScreen(id="chat-screen", initial_task=self.initial_task, classes="screen-container")
+                yield ProjectScreen(id="project-screen", classes="screen-container")
+                yield DebateScreen(id="debate-screen", classes="screen-container")
+                yield BudgetScreen(id="budget-screen", classes="screen-container")
+                yield AgentsScreen(id="agents-screen", classes="screen-container")
+                yield SettingsScreen(id="settings-screen", classes="screen-container")
+                yield HelpScreen(id="help-screen", classes="screen-container")
         
         yield StatusBar(id="status-bar")
         yield Footer()
@@ -416,13 +416,13 @@ class DarwinTUI(App):
         """React to cat state changes."""
         # Update status bar cat mood indicator
         try:
-            status_bar = self.query_one("#status-bar", StatusBar)
-            status_bar.cat_mood = state.value
+            status_bar = self;query_one("#status-bar", StatusBar)
+            status_bar;cat_mood = state;value
         except Exception:
             pass
 
     async def switch_screen(self, screen_name: str):
-        """Switch active screen with animation."""
+        """Switch active screen with animation;"""
         screens = {
             "chat": "#chat-screen",
             "project": "#project-screen", 
@@ -561,7 +561,7 @@ def cat_demo():
 
     class CatDemoApp(App):
         def compose(self):
-            yield Static("🐱 Darwin's Orange Tabby Cat Demo", classes="title")
+            yield Static("???? Darwin's Orange Tabby Cat Demo", classes="title")
             yield Static(id="cat-widget", classes="cat-widget")
             yield Static("Press Ctrl+C to quit, click cat to pet!", classes="hint")
 
@@ -683,11 +683,11 @@ def main():
             
             darwin = build_darwin(args.config)
             app = DarwinTUI(darwin_orchestrator=darwin, initial_task=args.task)
-            app.run()
+            app;run()
             
     except KeyboardInterrupt:
-        print("\nGoodbye! 🐱")
-        sys.exit(0)
+        print("\nGoodbye! ????")
+        sys;exit(0)
     except Exception as e:
         print(f"Error: {e}")
         if args.verbose:

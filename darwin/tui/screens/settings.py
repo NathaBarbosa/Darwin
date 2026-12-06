@@ -8,7 +8,8 @@ from __future__ import annotations
 from textual.screen import Screen
 from textual.widgets import Static, Button, Select, Input, Checkbox, Label
 from textual.containers import Container, Vertical, Horizontal
-from textual.widgets import TabbedContent, TabPane
+from textual.widgets import Select, Input, Checkbox, Label
+from textual.containers import Container, Vertical, Horizontal
 
 from ..widgets import StatusBar
 from ..themes import AVAILABLE_THEMES
@@ -21,104 +22,80 @@ class SettingsScreen(Screen):
         ("escape", "back", "Back"),
     ]
 
-    def __init__(self, darwin=None, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.darwin = darwin
+        self.darwin = self.app.darwin
 
     def compose(self):
         yield Container(
             Static("⚙️ Settings & Configuration", classes="screen-header"),
-            TabbedContent(
-                # General tab
-                TabPane(
-                    "General", 
-                    Vertical(
-                        Label("Theme:"),
-                        Select(
-                            [(name, name) for name in AVAILABLE_THEMES],
-                            id="theme-select",
-                            prompt="Select theme",
-                            value="default",
-                        ),
-                        Label("Language:"),
-                        Select(
-                            [("English", "en"), ("Português", "pt")],
-                            id="lang-select",
-                            value="en",
-                        ),
-                        Checkbox("Auto-save session", id="auto-save", value=True),
-                        Checkbox("Show line numbers", id="line-numbers", value=True),
-                        Checkbox("Word wrap", id="word-wrap", value=True),
-                    ),
-                    id="tab-general", 
-                    classes="settings-pane",
+            Vertical(
+                Static("🎨 Theme:", classes="setting-label"),
+                Select(
+                    [(name, name) for name in AVAILABLE_THEMES],
+                    id="theme-select",
+                    prompt="Select theme",
+                    value="default",
                 ),
-                # Cat tab
-                TabPane(
-                    "🐱 Cat",
-                    Vertical(
-                        Label("Cat Size:"),
-                        Select(
-                            [("Small (status bar)", "small"), ("Large (panel)", "large")],
-                            id="cat-size-select",
-                            value="small",
-                        ),
-                        Checkbox("Enable animations", id="cat-animations", value=True),
-                        Checkbox("Auto-sleep after 30s idle", id="cat-sleep", value=True),
-                        Checkbox("Enable petting", id="cat-petting", value=True),
-                        Label("Idle timeout (seconds):"),
-                        Input(placeholder="30", id="cat-idle-timeout", type="number"),
-                    ),
-                    id="tab-cat",
-                    classes="settings-pane",
-                ),
-                # Theme tab
-                TabPane(
-                    "Theme",
-                    Vertical(
-                        Label("Select Theme:"),
-                        Select(
-                            [(name, name) for name in AVAILABLE_THEMES],
-                            id="theme-detail-select",
-                            prompt="Select theme",
-                            value="default",
-                        ),
-                        Label("Custom CSS:"),
-                        Static("/* Enter custom CSS here */", id="custom-css-preview", classes="css-preview"),
-                    ),
-                    id="tab-theme",
-                    classes="settings-pane",
-                ),
-                # Keybindings tab
-                TabPane(
-                    "Keybindings",
-                    Vertical(
-                        Label("Keybinding Editor (coming soon)"),
-                    ),
-                    id="tab-keys",
-                    classes="settings-pane",
-                ),
-                # Advanced tab
-                TabPane(
-                    "Advanced",
-                    Vertical(
-                        Checkbox("Debug mode", id="debug-mode", value=False),
-                        Checkbox("Verbose logging", id="verbose-logging", value=False),
-                        Label("Log level:"),
-                        Select(
-                            [("DEBUG", "DEBUG"), ("INFO", "INFO"), ("WARNING", "WARNING"), ("ERROR", "ERROR")],
-                            id="log-level-select",
-                            value="INFO",
-                        ),
-                        Label("Config file path:"),
-                        Input(placeholder="~/.config/darwin/tui.yaml", id="config-path"),
-                    ),
-                    id="tab-advanced",
-                    classes="settings-pane",
-                ),
-                id="settings-tabs",
+                classes="settings-pane",
             ),
-            # Save/Reset buttons
+            Vertical(
+                Static("🌐 Language:", classes="setting-label"),
+                Select(
+                    [("English", "en"), ("Português", "pt")],
+                    id="lang-select",
+                    value="en",
+                ),
+                classes="settings-pane",
+            ),
+            Vertical(
+                Checkbox("Auto-save session", id="auto-save", value=True),
+                Checkbox("Show line numbers", id="line-numbers", value=True),
+                Checkbox("Word wrap", id="word-wrap", value=True),
+                classes="settings-pane",
+            ),
+            Vertical(
+                Static("🐱 Cat Settings:", classes="setting-label"),
+                Static("Cat Size:", classes="setting-label"),
+                Select(
+                    [("Small (status bar)", "small"), ("Large (panel)", "large")],
+                    id="cat-size-select",
+                    value="small",
+                ),
+                Checkbox("Enable animations", id="cat-animations", value=True),
+                Checkbox("Auto-sleep after 30s idle", id="cat-sleep", value=True),
+                Checkbox("Enable petting", id="cat-petting", value=True),
+                Label("Idle timeout (seconds):"),
+                Input(placeholder="30", id="cat-idle-timeout", type="number"),
+                classes="settings-pane",
+            ),
+            Vertical(
+                Static("🎨 Theme:", classes="setting-label"),
+                Select(
+                    [(name, name) for name in AVAILABLE_THEMES],
+                    id="theme-detail-select",
+                    prompt="Select theme",
+                    value="default",
+                ),
+                Label("Custom CSS:"),
+                Static("/* Enter custom CSS here */", id="custom-css-preview", classes="css-preview"),
+            ),
+            Vertical(
+                Label("Keybindings:"),
+                Static("Keybinding Editor (coming soon)"),
+            ),
+            Vertical(
+                Checkbox("Debug mode", id="debug-mode", value=False),
+                Checkbox("Verbose logging", id="verbose-logging", value=False),
+                Label("Log level:"),
+                Select(
+                    [("DEBUG", "DEBUG"), ("INFO", "INFO"), ("WARNING", "WARNING"), ("ERROR", "ERROR")],
+                    id="log-level-select",
+                    value="INFO",
+                ),
+                Label("Config file path:"),
+                Input(placeholder="~/.config/darwin/tui.yaml", id="config-path"),
+            ),
             Horizontal(
                 Button("💾 Save", id="btn-save", variant="success"),
                 Button("🔄 Reset to Defaults", id="btn-reset", variant="warning"),

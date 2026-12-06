@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from textual.widget import Widget
 from textual.widgets import Static, ProgressBar
-from textual.containers import Horizontal
+from textual.containers import Horizontal, Vertical
 from textual.reactive import reactive
 from textual.widgets import Sparkline
 

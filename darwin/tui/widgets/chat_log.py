@@ -77,31 +77,31 @@ class ChatLog(RichLog):
 
     def add_user_message(self, content: str):
         """Add a user message."""
-        self.write(f"[bold cyan]You:[/bold cyan] {content}", classes="user-message")
+        self.write(f"[bold cyan]You:[/bold cyan] {content}")
 
     def add_assistant_message(self, content: str, streaming: bool = False):
         """Add an assistant message."""
         if streaming:
             self._streaming_message_id = len(self.lines)
             self._streaming_content = content
-            self.write(f"[bold green]🐱:[/bold green] {content} [yellow]▊[/yellow]", classes="assistant-message streaming")
+            self.write(f"[bold green]🐱:[/bold green] {content} [yellow]▊[/yellow]")
         else:
-            self.write(f"[bold green]🐱:[/bold green] {content}", classes="assistant-message")
+            self.write(f"[bold green]🐱:[/bold green] {content}")
 
     def update_last_message(self, content: str):
         """Update the last message (for streaming)."""
         if self.lines:
             # Remove the last line and add updated content
             self.lines.pop()
-            self.write(f"[bold green]🐱:[/bold green] {content}", classes="assistant-message")
+            self.write(f"[bold green]🐱:[/bold green] {content}")
 
     def add_system_message(self, content: str):
         """Add a system message."""
-        self.write(f"[dim]System: {content}[/dim]", classes="system-message")
+        self.write(f"[dim]System: {content}[/dim]")
 
     def add_error_message(self, content: str):
         """Add an error message."""
-        self.write(f"[red]Error: {content}[/red]", classes="error-message")
+        self.write(f"[red]Error: {content}[/red]")
 
     def add_code_block(self, code: str, language: str = "python"):
         """Add a syntax-highlighted code block."""

@@ -24,9 +24,9 @@ class BudgetScreen(Screen):
         ("escape", "back", "Back"),
     ]
 
-    def __init__(self, darwin=None, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.darwin = darwin
+        self.darwin = self.app.darwin
 
     def compose(self):
         yield Container(
@@ -84,8 +84,8 @@ class BudgetScreen(Screen):
 [bold]Spent:[/bold] ${budget.get('spent_usd', 0):.4f}
 [bold]Remaining:[/bold] ${budget.get('remaining_usd', 0):.4f}
 [bold]Usage:[/bold] {budget.get('percent_used', 0):.1f}%
-[bold]Total Calls:[/bold] {sum(m.get('total_calls', 0) for m in __import__('darwin').darwin.metrics.get_all_agent_metrics().values()) if hasattr(__import__('darwin').darwin, 'metrics') else 0}
-[bold]Total Tokens:[/bold] {sum(m.get('total_input_tokens', 0) + m.get('total_output_tokens', 0) for m in __import__('darwin').darwin.metrics.get_all_agent_metrics().values()) if hasattr(__import__('darwin').darwin, 'metrics') else 0:,}"""
+[bold]Total Calls:[/bold] {sum(m.get('total_calls', 0) for m in self.darwin.metrics.get_all_agent_metrics().values()) if hasattr(self.darwin, 'metrics') else 0}
+[bold]Total Tokens:[/bold] {sum(m.get('total_input_tokens', 0) + m.get('total_output_tokens', 0) for m in self.darwin.metrics.get_all_agent_metrics().values()) if hasattr(self.darwin, 'metrics') else 0:,}"""
         )
 
         # Update table

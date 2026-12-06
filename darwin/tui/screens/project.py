@@ -31,9 +31,9 @@ class ProjectScreen(Screen):
         ("escape", "action_cancel", "Cancel"),
     ]
 
-    def __init__(self, darwin=None, **kwargs):
+    def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.darwin = darwin
+        self.darwin = self.app.darwin
         self._plan_approved = False
         self._execution_running = False
         self._paused = False

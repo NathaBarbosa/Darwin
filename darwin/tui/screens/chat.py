@@ -29,10 +29,10 @@ class ChatScreen(Screen):
         ("ctrl+l", "clear_log", "Clear"),
     ]
 
-    def __init__(self, darwin=None, task: str = "", **kwargs):
+    def __init__(self, darwin=None, initial_task: str = "", **kwargs):
         super().__init__(**kwargs)
         self.darwin = darwin
-        self.task = task
+        self.initial_task = initial_task
         self._history = []
         self._history_index = -1
         self._pending_task = None
@@ -58,9 +58,9 @@ class ChatScreen(Screen):
         self._update_status()
         
         # Process initial task if provided
-        if self.task:
-            self.input_bar.text = self.task
-            await self._process_message(self.task)
+        if self.initial_task:
+            self.input_bar.text = self.initial_task
+            await self._process_message(self.initial_task)
 
     def _update_status(self):
         """Update status line."""
