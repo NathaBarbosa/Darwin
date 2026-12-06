@@ -1,0 +1,40 @@
+# CODEOWNERS - Automatic review assignments
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Global owners
+* @NathaBarbosa
+
+# Core Darwin modules
+/darwin/agents/ @NathaBarbosa
+/darwin/budget/ @NathaBarbosa
+/darwin/handoff/ @NathaBarbosa
+/darwin/orchestrator/ @NathaBarbosa
+/darwin/planning/ @NathaBarbosa
+/darwin/routing/ @NathaBarbosa
+/darwin/tools/ @NathaBarbosa
+/darwin/validation/ @NathaBarbosa
+
+# Integration modules
+/darwin/langchain/ @NathaBarbosa
+/darwin/langflow/ @NathaBarbosa
+/darwin/debate/ @NathaBarbosa
+/darwin/observability/ @NathaBarbosa
+/darwin/self_modification/ @NathaBarbosa
+
+# Configuration
+/config/ @NathaBarbosa
+
+# Tests
+/tests/ @NathaBarbosa
+
+# CI/CD
+/.github/workflows/ @NathaBarbosa
+/.github/dependabot.yml @NathaBarbosa
+
+# Documentation
+/docs/ @NathaBarbosa
+/mkdocs.yml @NathaBarbosa
+
+# Packaging
+/pyproject.toml @NathaBarbosa
+/README.md @NathaBarbosa

@@ -1,0 +1,176 @@
+# MkDocs Configuration for Darwin Documentation
+# https://www.mkdocs.org/user-guide/configuration/
+
+site_name: Darwin AI Orchestrator
+site_description: Multi-agent AI Orchestrator with LangChain, LangFlow, and Debate Pattern
+site_url: https://nathabarbosa.github.io/Darwin/
+site_author: Nathan Barbosa
+repo_url: https://github.com/NathaBarbosa/Darwin
+repo_name: NathaBarbosa/Darwin
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 Nathan Barbosa
+
+theme:
+  name: material
+  language: en
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  font:
+    text: JetBrains Mono
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/robot-outline
+
+plugins:
+  - search:
+      separator: '[\s\u200b\-_,:!=\[\]\(\)"`\']+'
+      lang: en
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          options:
+            show_source: true
+            show_root_heading: true
+            show_root_toc_entry: false
+            show_if_no_docstring: true
+            merge_init_into_class: true
+  - gen-files:
+      scripts:
+        - docs/gen_ref_pages.py
+  - literate-nav:
+      nav_file: SUMMARY.md
+  - section-index
+  - minify:
+      minify_html: true
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+      - Configuration: getting-started/configuration.md
+  - Core Concepts:
+      - Architecture: concepts/architecture.md
+      - Agents & Routing: concepts/agents-routing.md
+      - Budget Management: concepts/budget.md
+      - Validation: concepts/validation.md
+      - Handoff: concepts/handoff.md
+  - Integrations:
+      - LangChain: integrations/langchain.md
+      - LangFlow: integrations/langflow.md
+      - Debate Pattern: integrations/debate.md
+      - Observability: integrations/observability.md
+      - Self-Modification: integrations/self-modification.md
+  - CLI Reference:
+      - Overview: cli/overview.md
+      - Commands: cli/commands.md
+  - API Reference:
+      - darwin: api/darwin.md
+      - darwin.agents: api/darwin.agents.md
+      - darwin.budget: api/darwin.budget.md
+      - darwin.debate: api/darwin.debate.md
+      - darwin.langchain: api/darwin.langchain.md
+      - darwin.langflow: api/darwin.langflow.md
+      - darwin.observability: api/darwin.observability.md
+      - darwin.self_modification: api/darwin.self_modification.md
+  - Examples:
+      - Basic Chat: examples/basic-chat.md
+      - Project Manager: examples/project-manager.md
+      - Code Generation: examples/code-generation.md
+      - Research Report: examples/research-report.md
+      - Data Analysis: examples/data-analysis.md
+      - Debate: examples/debate.md
+  - Development:
+      - Contributing: contributing.md
+      - Code of Conduct: code-of-conduct.md
+      - Changelog: changelog.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/NathaBarbosa/Darwin
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/darwin-ai/
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX
+  version:
+    provider: mike
+
+# Custom CSS/JS
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/extra.js
