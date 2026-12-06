@@ -60,7 +60,7 @@ agents:
   nvidia-llama4:
     provider: nvidia
     model: meta/llama-4-maverick-17b-128e-instruct
-    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use]
+    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, debate]
     cost_per_1k_input: 0.0
     cost_per_1k_output: 0.0
     context_window: 128000
@@ -72,7 +72,7 @@ agents:
   nvidia-deepseek:
     provider: nvidia
     model: deepseek-ai/deepseek-r1-0528
-    capabilities: [reason, code, summarize, qa]
+    capabilities: [reason, code, summarize, qa, debate]
     cost_per_1k_input: 0.0
     cost_per_1k_output: 0.0
     context_window: 64000
@@ -95,7 +95,7 @@ agents:
   openrouter-deepseek:
     provider: openrouter
     model: deepseek/deepseek-r1:free
-    capabilities: [reason, code, qa, structured_output]
+    capabilities: [reason, code, qa, structured_output, debate]
     cost_per_1k_input: 0.0
     cost_per_1k_output: 0.0
     context_window: 64000
@@ -124,7 +124,7 @@ agents:
   openrouter-nemotron-ultra:
     provider: openrouter
     model: nvidia/nemotron-3-ultra-550b-a55b:free
-    capabilities: [reason, summarize, qa, structured_output]
+    capabilities: [reason, summarize, qa, structured_output, debate]
     cost_per_1k_input: 0.0
     cost_per_1k_output: 0.0
     context_window: 1000000
@@ -148,7 +148,7 @@ agents:
   groq-gpt-oss-120b:
     provider: groq
     model: openai/gpt-oss-120b
-    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, classify]
+    capabilities: [reason, code, plan, summarize, qa, rewrite, structured_output, tool_use, classify, debate]
     cost_per_1k_input: 0.0
     cost_per_1k_output: 0.0
     context_window: 131072

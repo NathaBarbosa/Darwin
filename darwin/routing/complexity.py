@@ -51,7 +51,7 @@ _ECONOMY_CAPABILITIES = {"classify"}
 _PREMIUM_KEYWORDS = re.compile(
     r"arquitet|otimiz|debug|algoritmo|prova matem|seguran[çc]a|vulnerabilidade|"
     r"an[aá]lise profund|compara[cç][aã]o detalhad|racioc[ií]nio|estrat[eé]gi|"
-    r"multi[- ]?etapa|passo a passo complexo|refator",
+    r"multi[- ]?etapa|passo a passo complexo|refator|debate|argument|juiz|avalia|judge|evaluat",
     re.IGNORECASE,
 )
 
@@ -67,7 +67,7 @@ LONG_TASK_CHAR_LIMIT = 600
 
 # Capabilities onde uma descrição longa costuma indicar bastante raciocínio
 # em várias etapas (não é só "escreva mais texto", é "resolva algo difícil").
-_REASONING_HEAVY_CAPABILITIES = {"code", "plan"}
+_REASONING_HEAVY_CAPABILITIES = {"code", "plan", "debate"}
 
 
 def classify_subtask(
