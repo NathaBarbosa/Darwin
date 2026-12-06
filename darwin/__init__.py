@@ -26,6 +26,7 @@ __all__ = [
     "langchain",
     "langflow",
     "debate",
+    "tui",
 ]
 
 __version__ = "2.0.0"
@@ -33,7 +34,7 @@ __version__ = "2.0.0"
 
 # Lazy submodule loading via importlib to avoid circular imports
 def __getattr__(name: str):
-    if name in ("langchain", "langflow", "debate"):
+    if name in ("langchain", "langflow", "debate", "tui"):
         # Use importlib to avoid triggering __getattr__ recursively
         module_name = f"darwin.{name}"
         if module_name not in sys.modules:

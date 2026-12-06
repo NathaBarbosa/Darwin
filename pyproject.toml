@@ -53,6 +53,13 @@ langchain = [
 langflow = [
     "langflow>=1.0.0",
 ]
+tui = [
+    "textual>=0.50.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "pygments>=2.17.0",
+]
 dev = [
     "pytest>=7.0.0",
     "pytest-asyncio>=0.21.0",
@@ -76,6 +83,8 @@ all = [
     "langflow>=1.0.0",
     "mkdocs>=1.5.0",
     "mkdocs-material>=9.0.0",
+    "textual>=0.50.0",
+    "rich>=13.7.0",
 ]
 
 [project.urls]
@@ -91,13 +100,14 @@ darwin-project = "darwin.cli:project_main"
 darwin-debate = "darwin.cli:debate_main"
 darwin-budget = "darwin.cli:budget_main"
 darwin-agents = "darwin.cli:agents_main"
+darwin-tui = "darwin.tui.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["darwin*"]
 
 [tool.setuptools.package-data]
-darwin = ["config/*.yaml", "langflow/templates/*.json"]
+darwin = ["config/*.yaml", "langflow/templates/*.json", "tui/cat/sprites.py", "tui/themes/*.py"]
 
 [tool.ruff]
 line-length = 100
